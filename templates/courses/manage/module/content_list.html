@@ -89,7 +89,8 @@
 {% block domready %}
   var options = {
       method: 'POST',
-      mode: 'same-origin'
+      mode: 'same-origin',
+      headers: { 'X-CSRFToken': '{{ csrf_token }}', 'Content-Type': 'application/json' }
   }
 
   const moduleOrderUrl = '{% url "module_order" %}';
@@ -106,12 +107,10 @@
       modulesOrder[module.dataset.id] = index;
       // update index in HTML element
       module.querySelector('.order').innerHTML = index + 1;
-      // add new order to the HTTP request options
-      options['body'] = JSON.stringify(modulesOrder);
-
-      // send HTTP request
-      fetch(moduleOrderUrl, options)
     });
+    // send the new order once
+    options['body'] = JSON.stringify(modulesOrder);
+    fetch(moduleOrderUrl, options);
   });
 
   const contentOrderUrl = '{% url "content_order" %}';
@@ -126,12 +125,10 @@
     contents.forEach(function (content, index) {
       // update content index
       contentOrder[content.dataset.id] = index;
-      // add new order to the HTTP request options
-      options['body'] = JSON.stringify(contentOrder);
-
-      // send HTTP request
-      fetch(contentOrderUrl, options)
     });
+    // send the new order once
+    options['body'] = JSON.stringify(contentOrder);
+    fetch(contentOrderUrl, options);
   });
 
 {% endblock %}
