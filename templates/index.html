@@ -8,10 +8,9 @@
             <img src="{% static 'img/image.png' %}" class="img-fluid col-sm-3" alt="Image"> 
             <div class="col-sm-8 py-5">
                 <p class="pt-3"></p>
-                <small class="text-uppercase text-white pt-5 px-2 font-weight-bold">Welcome {{user}}</small>
+                <small class="text-uppercase text-white pt-5 px-2 font-weight-bold">Welcome{% if user.is_authenticated %}, {{ user.get_short_name|default:user.username }}{% endif %}</small>
                 <h1 class="display-4 px-2 font-weight-bold">Discover the <span class="border px-2 rounded-pill">best courses</span> online for the <span class="border px-2 rounded-pill">best learning.</span></h1>
-                <h4 class="px-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum sapiente eius dolores quos, sunt similique
-                     ipsum officia nam veniam tenetur, numquam tempora suscipit iste excepturi? Quae, nam! A, dolor neque.</h4>
+                <h4 class="px-2">Tutors build courses from modules of text, video, images and files. Learners enrol, work through each module and pick up where they left off.</h4>
                 <div class="row p-4">
                     <a href="{% url 'course_list' %}" class="bg-warning nav-link text-dark">Explore Courses</a>
                     <a href="" class="bg-white ml-5 nav-link text-dark rounded-pill"><i class="fa fa-plus" aria-hidden="true"></i> Follow</a>
@@ -90,24 +89,12 @@
     </div>
     <div class="container-fluid bg-warning">
         <div class="row p-5 align-items-center justify-content-center" style="color: black;">
-           <img src="{% static 'img/review1.png' %}" class="img-fluid rounded-circle col-sm-3" alt=""> 
            <div class="col-md-8">
-            <h1 class="display-5 font-weight-bold my-3">What our students say about us </h1>
-            <p style="font-size: large;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius unde nihil facilis optio reprehenderit blanditiis delectus maiores? Dolorem, dicta. Nobis ab iusto, repellendus aspernatur illum quia nihil velit aut delectus.</p>
-            <br>
-            <b>Jeff Odhiambo</b> <br>
-            Student <br>
-            <span>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half" aria-hidden="true"></i>
-            </span>
-            <div class="row justify-content-end">
-                <i class="fa fa-angle-left fa-lg bg-white p-3 m-3 rounded-circle" aria-hidden="true"></i>
-                <i class="fa fa-angle-right fa-lg bg-dark text-white p-3 m-3 rounded-circle" aria-hidden="true"></i>
-            </div>
+            <h1 class="display-5 font-weight-bold my-3">Open source, ready to run</h1>
+            <p style="font-size: large;">VSTech Academy is a free Django learning platform. Run it for your class, school or
+            team in minutes, add tutors to the Instructors group, and let learners sign up with email, Google, GitHub or
+            Facebook.</p>
+            <a class="btn btn-dark" href="https://github.com/smartjef/vstech-academy">See it on GitHub</a>
            </div>
         </div>
     </div>

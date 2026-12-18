@@ -37,7 +37,7 @@ class StudentCourseListView(LoginRequiredMixin, ListView):
         return qs.filter(students__in=[self.request.user])
 
 
-class StudentCourseDetailView(DetailView):
+class StudentCourseDetailView(LoginRequiredMixin, DetailView):
     model = Course
     template_name = 'students/dashboard/detail.html'
 
@@ -53,6 +53,6 @@ class StudentCourseDetailView(DetailView):
             # get current module
             context['module'] = course.modules.get(id=self.kwargs['module_id'])
         else:
-            # get first module
-            context['module'] = course.modules.all()[0]
+            # get first module (none yet for a new course)
+            context['module'] = course.modules.first()
         return context

@@ -1,5 +1,4 @@
 {% extends 'students/dashboard/base.html' %}
-{% load cache %}
 
 {% block title %}{{ object.title }} | {{module.title}}{% endblock %}
 
@@ -26,14 +25,12 @@
         <div class="col-md-9 bg-white shadow shadow-primary">
             <section>
                 <header><h3 class="text-primary m-2">{{ module.title }}</h3></header>
-                {% cache 600 module_contents module %}
                 {% for content in module.contents.all %}
                     {% with item=content.item %}
-                    <h4 class="text-warning">{{ item.title }}</h>
+                    <h4 class="text-warning">{{ item.title }}</h4>
                     {{ item.render }}
                     {% endwith %}
                 {% endfor %}
-                {% endcache %}
             </section>
 
         </div>

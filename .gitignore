@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local settings and data: never commit these
+.env
+db.sqlite3
+*.sqlite3
+
+# Uploads. Only the three demo course pictures that seed_demo uses are kept.
+media/*
+!media/courses/
+media/courses/*
+!media/courses/course1.png
+!media/courses/course2.png
+!media/courses/course3.png
+
+.DS_Store
+.idea/
+.vscode/

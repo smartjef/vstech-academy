@@ -9,7 +9,9 @@ from django.forms.models import modelform_factory
 from django.apps import apps
 from django.db.models import Count
 from django.core.cache import cache
-from braces.views import CsrfExemptMixin, JsonRequestResponseMixin
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
+from braces.views import JsonRequestResponseMixin
 from students.forms import CourseEnrollForm
 from .forms import ModuleFormSet
 from .models import Course
@@ -58,22 +60,24 @@ class OwnerCourseEditMixin(OwnerCourseMixin, OwnerEditMixin):
 
 class ManageCourseListView(OwnerCourseMixin, ListView):
     template_name = 'courses/manage/course/list.html'
-    permission_required = 'courses.view_course'
+    permission_required = 'course.view_course'
 
 
 class CourseCreateView(OwnerCourseEditMixin, CreateView):
-    permission_required = 'courses.add_course'
+    permission_required = 'course.add_course'
 
 
 class CourseUpdateView(OwnerCourseEditMixin, UpdateView):
-    permission_required = 'courses.change_course'
+    permission_required = 'course.change_course'
 
 
 class CourseDeleteView(OwnerCourseMixin, DeleteView):
     template_name = 'courses/manage/course/delete.html'
-    permission_required = 'courses.delete_course'
+    permission_required = 'course.delete_course'
 
 
+# Sign-in is checked before the view looks anything up by owner (a visitor got a server error).
+@method_decorator(login_required, name='dispatch')
 class CourseModuleUpdateView(TemplateResponseMixin, View):
     template_name = 'courses/manage/module/formset.html'
     course = None
@@ -97,6 +101,8 @@ class CourseModuleUpdateView(TemplateResponseMixin, View):
         return self.render_to_response({'course': self.course,'formset': formset})
 
 
+# Sign-in is checked before the view looks anything up by owner (a visitor got a server error).
+@method_decorator(login_required, name='dispatch')
 class ContentCreateUpdateView(TemplateResponseMixin, View):
     module = None
     model = None
@@ -136,6 +142,8 @@ class ContentCreateUpdateView(TemplateResponseMixin, View):
         return self.render_to_response({'form': form,'object': self.obj})
 
 
+# Sign-in is checked before the view looks anything up by owner (a visitor got a server error).
+@method_decorator(login_required, name='dispatch')
 class ContentDeleteView(View):
     def post(self, request, id):
         content = get_object_or_404(Content,id=id,module__course__owner=request.user)
@@ -145,6 +153,8 @@ class ContentDeleteView(View):
         return redirect('module_content_list', module.id)
 
 
+# Sign-in is checked before the view looks anything up by owner (a visitor got a server error).
+@method_decorator(login_required, name='dispatch')
 class ModuleContentListView(TemplateResponseMixin, View):
     template_name = 'courses/manage/module/content_list.html'
 
@@ -153,7 +163,7 @@ class ModuleContentListView(TemplateResponseMixin, View):
         return self.render_to_response({'module': module})
 
 
-class ModuleOrderView(CsrfExemptMixin,
+class ModuleOrderView(LoginRequiredMixin,
                       JsonRequestResponseMixin,
                       View):
     def post(self, request):
@@ -162,7 +172,7 @@ class ModuleOrderView(CsrfExemptMixin,
         return self.render_json_response({'saved': 'OK'})
 
 
-class ContentOrderView(CsrfExemptMixin,JsonRequestResponseMixin,View):
+class ContentOrderView(LoginRequiredMixin, JsonRequestResponseMixin, View):
     def post(self, request):
         for id, order in self.request_json.items():
             Content.objects.filter(id=id,module__course__owner=request.user).update(order=order)
